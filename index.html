@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXD PAINEL | EXD CORPORATION</title>
+    <style>
+        /* Reset e Base Preto Absoluto */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Canvas Fundo DNA Ultra Fino */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header Cyberpunk Minimalista */
+        header {
+            text-align: center;
+            padding: 100px 20px 60px 20px;
+        }
+
+        .corp-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            color: #ffffff;
+            opacity: 0.5;
+            margin-bottom: 15px;
+        }
+
+        .main-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            color: #ffffff;
+            line-height: 1;
+            margin-bottom: 25px;
+        }
+
+        .main-title span {
+            color: #000000;
+            text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff;
+        }
+
+        /* Botão High-Glow */
+        .cta-btn {
+            display: inline-block;
+            padding: 20px 50px;
+            font-size: 1rem;
+            font-weight: 800;
+            color: #000000;
+            background: #ffffff;
+            text-decoration: none;
+            border-radius: 0px; /* Quadrado passa visual mais agressivo */
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+            border: 2px solid #ffffff;
+            margin-top: 20px;
+        }
+
+        .cta-btn:hover {
+            background: #000000;
+            color: #ffffff;
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.8);
+            transform: translateY(-5px);
+        }
+
+        /* Grid de Cards 3D */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 40px 0;
+            perspective: 1000px; /* Ativa profundidade 3D no grid */
+        }
+
+        /* Card Tirando Impressão de Profundidade */
+        .card-wrap {
+            perspective: 1000px;
+            transition: transform 0.1s ease;
+        }
+
+        .card {
+            background: #000000;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 0px;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        /* Conteúdo interno projetado para fora (Efeito 3D Pop) */
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 25px;
+            transform: translateZ(40px); /* Joga o ícone pra frente no espaço 3D */
+        }
+
+        .card-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: #ffffff;
+            stroke-width: 2;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffffff;
+            transform: translateZ(30px);
+        }
+
+        .card p {
+            color: #ffffff;
+            opacity: 0.7;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            transform: translateZ(20px);
+        }
+
+        /* Efeito de Foco e Brilho Forte */
+        .card-wrap:hover .card {
+            border-color: rgba(255, 255, 255, 1);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.25);
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 80px 40px 40px 40px;
+            color: #ffffff;
+            opacity: 0.3;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            .main-title { font-size: 2.8rem; }
+            .features-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="container">
+        <header>
+            <div class="corp-title">EXD Corporation</div>
+            <h1 class="main-title">EXD <span>PAINEL</span></h1>
+            <a href="https://discord.gg/dnNJ6ANP3J" target="_blank" class="cta-btn">Comprar Produto</a>
+        </header>
+
+        <main class="features-grid">
+            
+            <div class="card-wrap">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M5 5l14 14M19 5L5 19"/></svg>
+                    </div>
+                    <h3>Auto-Detecção</h3>
+                    <p>Reconhece nativamente HD-Player, LDPlayer, MEmu, Nox, MuMu. Esqueça a seleção manual. O painel identifica e vincula o processo de forma instantânea.</p>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <h3>Injeção Dupla</h3>
+                    <p>Módulos independentes para Aimbot e ESP. Sem conflitos internos de memória. Arquitetura limpa utilizando injeção via LoadLibrary estável.</p>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    </div>
+                    <h3>Leve & Veloz</h3>
+                    <p>Otimizado estritamente para rodar sem consumo de CPU. Testado em hardwares de entrada. Resposta imediata sem causar perdas de quadros (FPS).</p>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V9l7 4-7 4z"/></svg>
+                    </div>
+                    <h3>UI Customizada</h3>
+                    <p>Engine visual baseada em LCZ e Guna UI. Transições agressivas, ausência de atrasos na renderização e customização total do nome do executável.</p>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM12 12h.01"/></svg>
+                    </div>
+                    <h3>Compatibilidade</h3>
+                    <p>Desenvolvido estritamente para Windows 10 e 11 de 64 bits. Pronto para uso imediato, basta executar os privilégios como administrador.</p>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    </div>
+                    <h3>Suporte Direto</h3>
+                    <p>Central de atendimento unificada dentro do Discord. Resolução de problemas técnicos diretamente com os desenvolvedores e updates automáticos.</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <footer>
+        &copy; 2026 EXD CORPORATION. ALL RIGHTS RESERVED.
+    </footer>
+
+    <script>
+        // --- Efeito 3D nos Cards ---
+        const cards = document.querySelectorAll('.card-wrap');
+        
+        cards.forEach(cardWrap => {
+            cardWrap.addEventListener('mousemove', (e) => {
+                const card = cardWrap.querySelector('.card');
+                const box = cardWrap.getBoundingClientRect();
+                const x = e.clientX - box.left - (box.width / 2);
+                const y = e.clientY - box.top - (box.height / 2);
+                
+                // Calcula rotação com base na posição do mouse (máximo 15 graus)
+                const rotateX = -(y / (box.height / 2)) * 15;
+                const rotateY = (x / (box.width / 2)) * 15;
+                
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            cardWrap.addEventListener('mouseleave', () => {
+                const card = cardWrap.querySelector('.card');
+                card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            });
+        });
+
+        // --- Fundo DNA Animado ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let particles = [];
+        const maxParticles = 65;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.3;
+                this.vy = (Math.random() - 0.5) * 0.6;
+                this.radius = 1;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#ffffff';
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < maxParticles; i++) {
+            particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 130) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        // Linha branca sólida com opacidade controlada por proximidade
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.12 * (1 - distance / 130)})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
